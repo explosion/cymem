@@ -12,11 +12,12 @@ permissions: {}
 
 jobs:
   build_wheels:
-    uses: explosion/gha-cibuildwheel/.github/workflows/cibuildwheel.yml@3b35a93e25c8b4556ce1122e2adde14e562e5405 # main
+    uses: explosion/gha-cibuildwheel/.github/workflows/cibuildwheel.yml@2ade48ac7d4fed55e9f24f73eddd8f280722a2f8 # main
     permissions:
       contents: write
       actions: read
     with:
       wheel-name-pattern: 'cymem-*.whl'
+      os-matrix: '["ubuntu-latest", "ubuntu-24.04-arm", "ubuntu-24.04-riscv", "windows-latest", "windows-11-arm", "macos-15-intel", "macos-latest"]'
     secrets:
       gh-token: ${{ secrets.GITHUB_TOKEN }}
